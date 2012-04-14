@@ -1,2 +1,2 @@
-[[Counter-based regulation]]
-[[Passive Queue]]
+* [[Counter-based regulation]]
+* [[Passive Queue]]
