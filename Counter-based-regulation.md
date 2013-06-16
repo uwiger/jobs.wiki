@@ -2,19 +2,17 @@ Jobs' counter-based regulation limits the number of jobs that can run simultaneo
 
 Here is an example using a shell dialogue:
 
-1. First, load the jobs application, so that we can change its environment.
-1. Start jobs. It will read the environment and configure our queue.
+1. First, start the jobs application.
+1. Configure a counter-based queue.
 1. Spawn a number of jobs, verify that they execute only one at a time.
 
 ```
 Eshell V5.9  (abort with ^G)
-1> application:load(jobs).
+1> application:start(jobs).
 ok
-2> application:set_env(jobs, queues, [{q, [{regulators, [{counter,[{limit,1}]}] }]}]).  
+2> jobs:add_queue(q, [{regulators, [{counter,[{limit,1}]}] }]}]).  
 ok
-3> application:start(jobs).
-ok
-4> [spawn_link(fun() -> jobs:run(q, fun() -> io:fwrite("~p running~n", [self()]), timer:sleep(1000), io:fwrite("~p done.~n", [self()]) end) end) || _ <- lists:seq(1,5)].
+3> [spawn_link(fun() -> jobs:run(q, fun() -> io:fwrite("~p running~n", [self()]), timer:sleep(1000), io:fwrite("~p done.~n", [self()]) end) end) || _ <- lists:seq(1,5)].
 [<0.58.0>,<0.59.0>,<0.60.0>,<0.61.0>,<0.62.0>]
 <0.62.0> running
 <0.62.0> done.
@@ -28,7 +26,7 @@ ok
 <0.61.0> done.
 ```
 
-For better readability, the configuration is pretty-printed here:
+Configuring the same queue using environment variables could look like this:
 
 ```erlang
 application:set_env(jobs, queues,
@@ -40,7 +38,8 @@ application:set_env(jobs, queues,
                           }]
                     }]).
 ````
-And the command to spawn jobs:
+
+The above command used to spawn jobs is pretty-printed here:
 
 ```erlang
 [spawn_link(fun() ->
