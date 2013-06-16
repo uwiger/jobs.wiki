@@ -1,3 +1,5 @@
+[[Examples]]
+
 Jobs' counter-based regulation limits the number of jobs that can run simultaneously.
 
 Here is an example using a shell dialogue:
@@ -53,3 +55,5 @@ The above command used to spawn jobs is pretty-printed here:
 ```
 
 It is perfectly possible to combine counter-based and rate-based regulation in the same queue. Jobs will calculate the number of jobs to dispatch using all available regulators, and pick the most conservative number.
+
+[[Examples]]
