@@ -1,5 +1,7 @@
 An obvious problem with load regulation is that its importance tends to manifest itself late in the project - once you've written most of your software and are ready to subject the mostly-finished system to greater loads. Even worse, your customers may be the ones making you aware of the issue!
 
+For technical details on how to get started, check our the [[Examples]]
+
 Here are some guidelines for getting started with load regulation early.
 
 ## Identify your job types
