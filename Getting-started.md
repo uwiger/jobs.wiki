@@ -16,6 +16,12 @@ Start by naming your job categories, and creating a queue for each. If you have 
 
 Regulation should happen as close to the source of the traffic as possible. If your load comes in e.g. via a web server, a good place to regulate is right after you've parsed the request and identified the type of work required. It's better to reject requests before you've invested system capacity in it, than to accept them and then fail to deliver a reply.
 
+## Regulate only once
+
+Ideally, you want to commit to a task once, and then carry it through with minimal obstruction. That is, don't impose load regulation on core components, such as e.g. database libraries or complex calculations - such components usually lack sufficient information about context to make suitable regulation decisions. They do, however, need to behave well in terms of general real-time requirements, but - since Jobs is an Erlang-based component - following basic Erlang design principles should take care of this.
+
+Sometimes, there are exceptions. One example that comes to mind is authentication of web requests. If a session has already been established, authentication can be near-instantaneous, but if a password needs to be verified, you should be using something like bcrypt to ensure that your stored password hashes, if stolen, can't be too easily cracked. This will be a heavy operation, and the cost of load regulation will be insignificant by comparison. In this case, I'd use a special queue for 'login', allow a very conservative rate, and treat it as a separate job.
+
 ## Regulate between nodes (?)
 
 This may or may not be necessary, depending on how much of the distributed workload you can factor into the original regulation decision. If your work starts on one node, and another node is later selected for further work, it is probably wise to allow that node to reject such requests if it has to. Remember that resources have already been invested in the job, so an internal request from a neighboring node should get higher priority than a fresh request from the outside.
