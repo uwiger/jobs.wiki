@@ -1,3 +1,5 @@
+[[Examples]]
+
 It is possible to create a named counter, and have multiple queues refer to it.
 
 This has the effect of regulating a set of queues using a single credit pool.
@@ -84,3 +86,5 @@ ok
 {q2,3} running
 {q2,3} done.
 ```
+
+[[Examples]]
