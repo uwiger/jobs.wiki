@@ -37,7 +37,7 @@ application:set_env(jobs, queues,
                             }]
                           }]
                     }]).
-````
+```
 
 The above command used to spawn jobs is pretty-printed here:
 
