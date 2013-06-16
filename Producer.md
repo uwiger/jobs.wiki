@@ -45,4 +45,18 @@ job: 0
 ...
 ```
 
+Here's the above command pretty-printed for clarity:
+
+```erlang
+2> jobs:add_queue(p1,
+                  [{standard_rate,1},
+                   {producer, fun(init,_) -> 0;
+                                 (N,_) ->
+                                    {fun() ->
+                                         io:fwrite("job: ~p~n", [N])
+                                     end,
+                                     (N+1) rem 5}
+                              end}]).
+```
+
 [[Examples]]
