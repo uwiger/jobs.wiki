@@ -12,7 +12,7 @@ Here is an example using a shell dialogue:
 Eshell V5.9  (abort with ^G)
 1> application:start(jobs).
 ok
-2> jobs:add_queue(q, [{regulators, [{counter,[{limit,1}]}] }]}]).  
+2> jobs:add_queue(q, [{regulators, [{counter,[{limit,1}]}]}]).
 ok
 3> [spawn_link(fun() -> jobs:run(q, fun() -> io:fwrite("~p running~n", [self()]), timer:sleep(1000), io:fwrite("~p done.~n", [self()]) end) end) || _ <- lists:seq(1,5)].
 [<0.58.0>,<0.59.0>,<0.60.0>,<0.61.0>,<0.62.0>]
